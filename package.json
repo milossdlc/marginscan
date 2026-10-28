@@ -10,7 +10,8 @@
     "deploy": "wrangler d1 migrations apply marginscan-db --remote && wrangler deploy --keep-vars",
     "check": "tsc --noEmit -p tsconfig.worker.json && tsc --noEmit --noUnusedLocals false --noUnusedParameters false",
     "types": "wrangler types",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "verify": "bash scripts/verify.sh"
   },
   "dependencies": {
     "jose": "^6.2.12",

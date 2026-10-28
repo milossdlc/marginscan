@@ -1,0 +1,33 @@
+# Harness senzor za sve alate (Claude, Codex, Lovable): isti `scripts/verify.sh` na svaki push i PR.
+name: verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: hashFiles('bun.lock') != ''
+        uses: oven-sh/setup-bun@v2
+      - if: hashFiles('requirements.txt') != ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          if [ -f bun.lock ]; then bun install --frozen-lockfile
+          elif [ -f package-lock.json ]; then npm ci
+          fi
+          if [ -f requirements.txt ]; then pip install -r requirements.txt pytest; fi
+      - name: Verify
+        run: bash scripts/verify.sh
