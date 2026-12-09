@@ -5,7 +5,7 @@
 # Ključ: u Claude cloud sesijama ga dodaje mrežna tajna okruženja (agent ga ne vidi); drugde PORTFOLIO_OS_KEY.
 dir="${CLAUDE_PROJECT_DIR:-.}"
 PRODUCT=$(head -1 "$dir/.claude/product" 2>/dev/null)
-API="${PORTFOLIO_OS_API:-https://yhgvivzjwcqwmrvbbrfv.supabase.co/functions/v1/agent}"
+API="${PORTFOLIO_OS_API:-https://os.madeklar.de/api/agent}"
 [ -z "$PRODUCT" ] && { echo "Portfolio OS: nema .claude/product u ovom repou."; exit 0; }
 
 # Pravilo 6 („Jedan način rada“): crveno ima prednost. Ako je poslednji run bilo kog workflow-a

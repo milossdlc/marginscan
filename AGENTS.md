@@ -9,14 +9,14 @@
 
 ## Portfolio OS (obavezno na početku i na kraju svakog zadatka)
 
-Status svih proizvoda vodi se u Portfolio OS-u (https://portfolio-os.milos-sdlc.workers.dev),
+Status svih proizvoda vodi se u Portfolio OS-u (https://os.madeklar.de),
 ne u dokumentima. Ovaj repo je proizvod: **MarginScan**.
 
 Pozivi idu preko ove funkcije (ključ: u Claude cloud sesijama ga dodaje mrežna tajna okruženja i agent ga
 ne vidi; u drugim alatima je u promenljivoj `PORTFOLIO_OS_KEY`):
 
 ```sh
-pos() { curl -sS -X POST https://yhgvivzjwcqwmrvbbrfv.supabase.co/functions/v1/agent \
+pos() { curl -sS -X POST https://os.madeklar.de/api/agent \
   ${PORTFOLIO_OS_KEY:+-H "Authorization: Bearer $PORTFOLIO_OS_KEY"} -H "content-type: application/json" -d "$1"; }
 ```
 
