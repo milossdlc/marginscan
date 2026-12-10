@@ -1,3 +1,17 @@
+## Start: read it first (Milos, 10.12.2026)
+
+Start is the pinned panel at the top of Milos's TODO tabla. It holds the rules that always apply,
+the boundary of what Claude does without asking, the map of where things live and the groups
+with their fronts. A Claude chat knows where Start is from Milos's saved preferences and reads it
+first. The link is not written here on purpose.
+If this file and Start differ, Start wins.
+
+- Group: the group this repository belongs to, as Start lists it (#apps or #affiliate). A message that starts with the group tag alone (or with "stanje") asks for the
+  status only: answer from Start, start no work.
+- The state of a front lives in its stanje.md and changes in the same commit as the work.
+- Milos's own actions go onto the TODO tabla as a card that works without the chat.
+- Nothing below 9 from an independent judge goes out. Secrets never go into the repo, a chat or a card.
+
 **Before any change or deploy, read DEPLOY.md.**
 
 ## Harness — kada je posao gotov
@@ -24,7 +38,7 @@ pos() { curl -sS -X POST https://os.madeklar.de/api/agent \
    `pos '{"action":"product","product":"MarginScan"}'`
    Opšta pravila (marketing, promocija, objava, način rada…) žive u beleškama Portfolio OS-a, ne u repou.
    Iz `notes_index` pročitaj samo one koje se tiču zadatka: `pos '{"action":"note","note":"<naslov>"}'`
-   (traženje: `pos '{"action":"notes","query":"marketing"}'`). Uvek važe beleške „Pravila“ i „Jedan način rada“.
+   (traženje: `pos '{"action":"notes","query":"marketing"}'`). Uvek važi beleška „Pravila“; način rada je na Startu (vrh ovog fajla).
 2. Posle rada upiši jedan red u dnevnik: šta je urađeno, commit, otvoreni nalazi.
    `pos '{"action":"log","product":"MarginScan","text":"…"}'`
 3. Ako se promenila faza ili sledeći korak: `update_product` (status, next_action,
