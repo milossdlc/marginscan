@@ -26,6 +26,8 @@ If this file and Start differ, Start wins.
 Status svih proizvoda vodi se u Portfolio OS-u (https://os.madeklar.de),
 ne u dokumentima. Ovaj repo je proizvod: **MarginScan**.
 
+Claude chat sa Cloudflare konektorom čita i upisuje direktno u D1 bazu `portfolio-os`, bez ključa (tabele products, tasks, notes, log_entries). Funkcija ispod je za alate bez konektora (Codex, skripte).
+
 Pozivi idu preko ove funkcije (ključ: u Claude cloud sesijama ga dodaje mrežna tajna okruženja i agent ga
 ne vidi; u drugim alatima je u promenljivoj `PORTFOLIO_OS_KEY`):
 
